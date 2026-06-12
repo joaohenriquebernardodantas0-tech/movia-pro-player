@@ -1,0 +1,234 @@
+:root {
+    --bg-color: #111;
+    --card-bg: #1e1e1e;
+    --primary-color: #e50914;
+    --gold-color: #f1c40f;
+    --text-color: #fff;
+    --text-muted: #aaa;
+    --success-color: #2ecc71;
+    --danger-color: #e74c3c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding-bottom: 60px;
+}
+
+header {
+    background-color: #000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 4%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #222;
+}
+
+.logo {
+    color: var(--primary-color);
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 22px;
+}
+
+nav ul li {
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav ul li:hover, nav ul li.active {
+    color: var(--text-color);
+    font-weight: bold;
+}
+
+.auth-buttons button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.header-user-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.badge-premium { background-color: var(--gold-color); color: black; padding: 2px 6px; font-size: 11px; font-weight: bold; border-radius: 3px; }
+.badge-trial { background-color: #3498db; color: white; padding: 2px 6px; font-size: 11px; font-weight: bold; border-radius: 3px; }
+
+.container { padding: 25px 4%; }
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--primary-color);
+    padding-left: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.player-container {
+    background-color: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 35px;
+    border: 1px solid #333;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+}
+
+.video-screen {
+    width: 100%;
+    height: 450px;
+    background-color: #050505;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-screen .poster-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.15;
+    z-index: 1;
+}
+
+.player-controls-bar {
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    padding: 15px 20px;
+    border-top: 1px solid #222;
+}
+
+.timeline-container {
+    width: 100%;
+    background-color: #444;
+    height: 6px;
+    border-radius: 3px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.timeline-progress {
+    background-color: var(--primary-color);
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+}
+
+.control-row { display: flex; justify-content: space-between; align-items: center; }
+.left-controls { display: flex; align-items: center; gap: 15px; }
+.player-btn { background: none; border: none; color: white; font-size: 16px; cursor: pointer; }
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.media-card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #2a2a2a;
+    cursor: pointer;
+}
+
+.media-thumb-container { width: 100%; height: 300px; position: relative; background-color: #252525; }
+.media-poster { width: 100%; height: 100%; object-fit: cover; }
+.card-badge-type { position: absolute; top: 10px; left: 10px; background-color: rgba(0,0,0,0.75); padding: 3px 8px; font-size: 11px; font-weight: bold; border-radius: 3px; }
+
+.edit-card-btn {
+    position: absolute;
+    top: 10px; right: 10px;
+    background-color: var(--gold-color);
+    color: black; border: none;
+    width: 32px; height: 32px; border-radius: 50%;
+    cursor: pointer; font-size: 14px;
+    display: flex; justify-content: center; align-items: center;
+}
+
+.media-info { padding: 15px; }
+.media-title-row { font-size: 16px; font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.media-meta-row { font-size: 13px; color: var(--text-muted); display: flex; justify-content: space-between; margin-bottom: 12px; }
+
+.modal {
+    display: none; position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.85);
+    justify-content: center; align-items: center; z-index: 200;
+}
+
+.modal-content {
+    background-color: #1a1a1a; padding: 30px; border-radius: 8px;
+    width: 100%; max-width: 450px; position: relative; border: 1px solid #333;
+}
+
+.close-btn { position: absolute; top: 12px; right: 18px; font-size: 24px; cursor: pointer; color: #aaa; }
+.form-group { margin-bottom: 15px; text-align: left; }
+.form-group label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 5px; font-weight: bold; }
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 10px; background-color: #2b2b2b; border: 1px solid #444; color: white; border-radius: 4px;
+}
+
+.submit-btn { width: 100%; padding: 12px; background-color: var(--success-color); border: none; color: white; font-weight: bold; border-radius: 4px; cursor: pointer; }
+.form-container { max-width: 650px; background-color: var(--card-bg); padding: 30px; border-radius: 8px; margin: 0 auto; border: 1px solid #2a2a2a; }
+.hidden { display: none !important; }
+.action-btn { background: #333; border: none; color: #fff; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
+
+.admin-table, .pricing-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: var(--card-bg);
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 14px;
+}
+.admin-table th, .admin-table td, .pricing-table th, .pricing-table td { padding: 12px; text-align: left; border-bottom: 1px solid #2a2a2a; }
+.admin-table th, .pricing-table th { background-color: #000; color: var(--text-muted); font-weight: bold; }
+
+.pricing-table tbody tr:hover { background-color: #252525; }
+.status-badge { padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+.status-ativo { background-color: var(--success-color); color: #000; }
+.status-shadowban { background-color: var(--gold-color); color: #000; }
+.status-permanent_ban { background-color: var(--danger-color); color: #fff; }
+
+.backup-zone {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVIA Pro - Player Próprio, TMDB & Edição Avançada</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="switchTab('inicio')">MOVIA</div>
+        <nav>
+            <ul>
+                <li id="tab-inicio" class="active" onclick="switchTab('inicio')">Início</li>
+                <li id="tab-favoritos" onclick="switchTab('favoritos')">Favoritos</li>
+                <li id="tab-watchlist" onclick="switchTab('watchlist')">Watchlist</li>
+                <li id="tab-pagamento" onclick="switchTab('pagamento')">👑 Planos Premium</li>
+                <li id="tab-perfil" class="hidden" onclick="switchTab('perfil')">👤 Meu Perfil</li>
+                <li id="tab-hospedar" onclick="switchTab('hospedar')">Hospedar (TMDB) 🎬</li>
+                <li id="tab-admin" onclick="switchTab('admin')">🛡️ Painel Admin</li>
+            </ul>
+        </nav>
+        <div class="auth-buttons" id="auth-area">
+            <button onclick="openModal('login-modal')">Entrar / Cadastrar</button>
+        </div>
+    </header>
+
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('login-modal')">&times;</span>
+            <h2>Criar Conta no MOVIA</h2>
+            <form onsubmit="handleAuth(event)">
+                <div class="form-group"><label>Nome Completo:</label><input type="text" id="reg-name" required></div>
+                <div class="form-group"><label>E-mail:</label><input type="email" id="reg-email" required></div>
+                <div class="form-group"><label>Senha:</label><input type="password" id="reg-pass" required></div>
+                <button type="submit" class="submit-btn" style="background-color: var(--primary-color);">Ativar Teste & Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="edit-media-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('edit-media-modal')">&times;</span>
+            <h2 style="color: var(--gold-color);">Editar Mídia</h2>
+            <form onsubmit="saveMediaEdits(event)">
+                <input type="hidden" id="edit-media-id">
+                <div class="form-group"><label>Título:</label><input type="text" id="edit-media-title" required></div>
+                <div class="form-group"><label>Ano:</label><input type="number" id="edit-media-year" required></div>
+                <div class="form-group"><label>URL Poster:</label><input type="url" id="edit-media-poster" required></div>
+                <button type="submit" class="submit-btn">Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div id="native-player-section" class="hidden">
+            <div class="section-title">
+                <span id="player-title-text">Player Próprio MOVIA v2.6</span>
+                <button class="player-btn" onclick="closeNativePlayer()">✕ Fechar</button>
+            </div>
+            <div class="player-container">
+                <div class="video-screen">
+                    <img src="" id="player-bg-poster" style="position:absolute; width:100%; height:100%; object-fit:cover; opacity:0.15;">
+                    <h3 id="player-screen-title">Selecione uma mídia</h3>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-inicio">
+            <div class="section-title">Catálogo de Filmes e Séries</div>
+            <div class="media-grid" id="catalog-grid"></div>
+        </div>
+
+        <div id="content-favoritos" class="hidden">
+            <div class="section-title">Meus Favoritos ❤️</div>
+            <div class="media-grid" id="favorites-grid"></div>
+        </div>
+
+        <div id="content-watchlist" class="hidden">
+            <div class="section-title">Watchlist🍿</div>
+            <div class="media-grid" id="watchlist-grid"></div>
+        </div>
+
+        <div id="content-pagamento" class="hidden">
+            <div class="form-container" style="max-width:750px; text-align:center;">
+                <h2 style="color:var(--gold-color); margin-bottom:10px;">👑 Escolha seu plano MOVIA VIP</h2>
+                <p style="color:var(--text-muted); margin-bottom:20px;">Tenha acesso completo e ilimitado ao melhor catálogo da internet.</p>
+                
+                <table class="pricing-table">
+                    <thead>
+                        <tr>
+                            <th>Tempo de Acesso</th>
+                            <th>Valor do Plano</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-pricing-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="content-hospedar" class="hidden">
+            <div class="form-container">
+                <h2>Hospedar via TMDB</h2>
+                <form onsubmit="handleHospedar(event)">
+                    <div class="form-group"><label>Título:</label><input type="text" id="up-title" required></div>
+                    <div class="form-group"><label>Ano:</label><input type="number" id="up-year" required></div>
+                    <div class="form-group"><label>Formato:</label><select id="up-type"><option value="Filme">Filme</option><option value="Série">Série</option></select></div>
+                    <div class="form-group"><label>Duração (min):</label><input type="number" id="up-duration" value="120"></div>
+                    <div class="form-group"><label>URL Poster:</label><input type="url" id="up-poster" required></div>
+                    <button type="submit" class="submit-btn">Publicar no Catálogo</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="content-admin" class="hidden">
+            
+            <div class="form-container" style="max-width: 900px; margin-bottom: 30px; border: 2px dashed var(--success-color);">
+                <h2 style="color: var(--success-color); margin-bottom: 5px;">💾 Exportador de Código Fonte (Backup Local)</h2>
+                <p style="font-size:13px; color: var(--text-muted);">
+                    Clique para copiar todo o código do site ou baixar como arquivo <code>index.html</code> para atualizar direto no seu diretório do GitKraken.
+                </p>
+                <div class="backup-zone">
+                    <button onclick="copiarCodigoFonte()" class="btn-backup" style="background-color: #34495e; color: #fff; padding:10px; border:none; border-radius:4px; cursor:pointer;">
+                        📋 Copiar Todo o Código
+                    </button>
+                    <button onclick="baixarCodigoFonte()" class="btn-backup" style="background-color: var(--success-color); color: #000; padding:10px; border:none; border-radius:4px; cursor:pointer;">
+                        📥 Baixar Arquivo index.html
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-container" style="max-width: 900px; margin-bottom: 30px;">
+                <h2 style="color: var(--gold-color); margin-bottom: 15px;">💰 Configuração Dinâmica de Preços (Área de Pagamentos)</h2>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:15px;">
+                    <div style="background:#111; padding:15px; border-radius:4px; border:1px solid #333;">
+                        <label style="font-size:12px; color:var(--text-muted); font-weight:bold;">PLANO 1 (15 Dias):</label>
+                        <input type="text" id="adm-p1-price" style="width:100%; padding:8px; margin-top:5px; background:#222; color:#fff; border:1px solid #444; border-radius:4px;" value="R$ 10/Mês">
+                    </div>
+                    <div style="background:#111; padding:15px; border-radius:4px; border:1px solid #333;">
+                        <label style="font-size:12px; color:var(--text-muted); font-weight:bold;">PLANO 2 (30 Dias):</label>
+                        <input type="text" id="adm-p2-price" style="width:100%; padding:8px; margin-top:5px; background:#222; color:#fff; border:1px solid #444; border-radius:4px;" value="R$ 20/Mês">
+                    </div>
+                    <div style="background:#111; padding:15px; border-radius:4px; border:1px solid #333;">
+                        <label style="font-size:12px; color:var(--text-muted); font-weight:bold;">PLANO 3 (60 Dias):</label>
+                        <input type="text" id="adm-p3-price" style="width:100%; padding:8px; margin-top:5px; background:#222; color:#fff; border:1px solid #444; border-radius:4px;" value="R$ 30/Mês">
+                    </div>
+                </div>
+                <button onclick="salvarNovosPrecos()" class="submit-btn" style="margin-top:15px; background-color:var(--gold-color); color:#000;">Aplicar Novos Preços no Sistema</button>
+            </div>
+
+            <div class="form-container" style="max-width: 900px; margin-bottom: 30px;">
+                <h2 style="color: var(--primary-color); margin-bottom: 10px;">🛡️ Assistente de Moderação Inteligente</h2>
+                <form onsubmit="handleAdminPrompt(event)">
+                    <div class="form-group">
+                        <textarea id="admin-prompt-input" rows="2" placeholder="Ex: Aplique shadowban no usuário @user_inundador por flood." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" style="background-color: var(--primary-color);">Executar Comando IA</button>
+                </form>
+                <div id="json-output-container" class="hidden" style="margin-top:15px; background:#000; padding:10px; border: 1px solid #333;">
+                    <pre id="json-output" style="color:#2ecc71; font-size:12px;"></pre>
+                </div>
+            </div>
+
+            <div class="section-title">Gerenciamento Base de Usuários</div>
+            <table class="admin-table">
+                <thead>
+                    <tr><th>Usuário</th><th>IP</th><th>Status</th><th>Motivo</th><th>Ações</th></tr>
+                </thead>
+                <tbody id="admin-users-table"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html
